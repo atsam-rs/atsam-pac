@@ -1,4 +1,4 @@
-# Microchip/Atmel ATSAM4E, ATSAM4L, ATSAM4N, and ATSAM4S PACs for Rust
+# Microchip/Atmel SAM4 PACs for Rust
 
 This repository holds the Peripheral Access Crates (PAC) for various Microchip/Atmel `ATSAM` microcontrollers.
 
@@ -52,6 +52,47 @@ This repository holds the Peripheral Access Crates (PAC) for various Microchip/A
 |          | ATSAM4SD32B  |                                                                                    |
 |          | ATSAM4SD32C  |                                                                                    |
 |          | ATSAM4SP32A  |                                                                                    |
+
+## Shared SAM4E and SAM4L PACs
+
+| PAC | Variants |
+|-----|----------|
+| [atsam4ec-pac](https://docs.rs/atsam4ec-pac) | ATSAM4E8C and ATSAM4E16C |
+| [atsam4ee-pac](https://docs.rs/atsam4ee-pac) | ATSAM4E8E and ATSAM4E16E |
+| [atsam4lc-pac](https://docs.rs/atsam4lc-pac) | All ATSAM4LC variants listed above |
+| [atsam4ls-pac](https://docs.rs/atsam4ls-pac) | All ATSAM4LS variants listed above |
+
+The grouped crates expose the shared register and interrupt API. Firmware
+still needs the memory layout for the exact part.
+
+## Dual-core SAM4 devices
+
+Both Cortex-M4 cores can access the same device peripheral registers. Each PAC
+uses the Core 0 SVD for the shared register and peripheral interrupt maps. Use
+core-specific startup and memory configuration for each firmware image.
+
+These PACs expose `Peripherals::steal()` as an unsafe operation. Firmware must
+coordinate peripheral ownership across both cores so that no peripheral is
+accessed through multiple handles.
+
+SAM4CP support is pending corrected register data. The vendor SVDs describe the
+PLC modem address as an SPI controller. See the [SAM4CP16B datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/doc43051K.pdf#page=42)
+and the [SAM4CP16C datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc43080I.pdf#page=43).
+
+| Family | Device PAC | Source Pack |
+|--------|------------|-------------|
+| ATSAM4C | [ATSAM4C16C](https://docs.rs/atsam4c16c-pac) | [Keil SAM4_DFP 1.6.2](https://www.keil.arm.com/packs/sam4_dfp-keil/versions/) |
+|  | [ATSAM4C4C](https://docs.rs/atsam4c4c-pac) |  |
+|  | [ATSAM4C8C](https://docs.rs/atsam4c8c-pac) |  |
+| ATSAM4C32 | [ATSAM4C32C](https://docs.rs/atsam4c32c-pac) | [Keil SAM4_DFP 1.6.2](https://www.keil.arm.com/packs/sam4_dfp-keil/versions/) |
+|  | [ATSAM4C32E](https://docs.rs/atsam4c32e-pac) |  |
+| ATSAM4CM | [ATSAM4CMP16C](https://docs.rs/atsam4cmp16c-pac) | [Keil SAM4_DFP 1.6.2](https://www.keil.arm.com/packs/sam4_dfp-keil/versions/) |
+|  | [ATSAM4CMP8C](https://docs.rs/atsam4cmp8c-pac) |  |
+|  | [ATSAM4CMS16C](https://docs.rs/atsam4cms16c-pac) |  |
+|  | [ATSAM4CMS4C](https://docs.rs/atsam4cms4c-pac) |  |
+|  | [ATSAM4CMS8C](https://docs.rs/atsam4cms8c-pac) |  |
+| ATSAM4CM32 | [ATSAM4CMP32C](https://docs.rs/atsam4cmp32c-pac) | [Keil SAM4_DFP 1.6.2](https://www.keil.arm.com/packs/sam4_dfp-keil/versions/) |
+|  | [ATSAM4CMS32C](https://docs.rs/atsam4cms32c-pac) |  |
 
 ## Unmaintained / Deprecated
 

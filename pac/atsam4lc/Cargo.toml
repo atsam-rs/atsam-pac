@@ -1,0 +1,20 @@
+[package]
+authors = ["John Terrell <john@coolpeoplenetworks.com>", "Jacob Alexander <haata@kiibohd.com>"]
+categories = ["embedded", "hardware-support", "no-std"]
+description = "Peripheral access crate for ATSAM4LC2, ATSAM4LC4, and ATSAM4LC8 microcontrollers"
+keywords = ["arm", "cortex-m", "atsam4lc", "svd2rust"]
+license = "MIT OR Apache-2.0"
+name = "atsam4lc-pac"
+repository = "https://github.com/atsam-rs/atsam-pac"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+atsam4lc8c-pac = { path = "../atsam4lc8c", version = "0.3.3" }
+
+[features]
+rt = ["atsam4lc8c-pac/rt"]
+critical-section = ["atsam4lc8c-pac/critical-section"]
+
+[package.metadata.docs.rs]
+features = ["rt"]

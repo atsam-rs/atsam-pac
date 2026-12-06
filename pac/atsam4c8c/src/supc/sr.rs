@@ -1,0 +1,1301 @@
+#[doc = "Register `SR` reader"]
+pub struct R(crate::R<SR_SPEC>);
+impl core::ops::Deref for R {
+    type Target = crate::R<SR_SPEC>;
+    #[inline(always)]
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl From<crate::R<SR_SPEC>> for R {
+    #[inline(always)]
+    fn from(reader: crate::R<SR_SPEC>) -> Self {
+        R(reader)
+    }
+}
+#[doc = "Field `FWUPS` reader - FWUP Wake-up Status (cleared on read)"]
+pub type FWUPS_R = crate::BitReader<FWUPS_A>;
+#[doc = "FWUP Wake-up Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FWUPS_A {
+    #[doc = "0: No wake-up due to the assertion of the FWUP pin has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one wake-up due to the assertion of the FWUP pin has occurred since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<FWUPS_A> for bool {
+    #[inline(always)]
+    fn from(variant: FWUPS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl FWUPS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> FWUPS_A {
+        match self.bits {
+            false => FWUPS_A::NO,
+            true => FWUPS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == FWUPS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == FWUPS_A::PRESENT
+    }
+}
+#[doc = "Field `WKUPS` reader - WKUP Wake-up Status (cleared on read)"]
+pub type WKUPS_R = crate::BitReader<WKUPS_A>;
+#[doc = "WKUP Wake-up Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPS_A {
+    #[doc = "0: No wake-up due to the assertion of the WKUP pins has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one wake-up due to the assertion of the WKUP pins has occurred since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<WKUPS_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPS_A {
+        match self.bits {
+            false => WKUPS_A::NO,
+            true => WKUPS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == WKUPS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == WKUPS_A::PRESENT
+    }
+}
+#[doc = "Field `SMWS` reader - Supply Monitor Detection Wake-up Status (cleared on read)"]
+pub type SMWS_R = crate::BitReader<SMWS_A>;
+#[doc = "Supply Monitor Detection Wake-up Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SMWS_A {
+    #[doc = "0: No wake-up due to a supply monitor detection has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one wake-up due to a supply monitor detection has occurred since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<SMWS_A> for bool {
+    #[inline(always)]
+    fn from(variant: SMWS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl SMWS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> SMWS_A {
+        match self.bits {
+            false => SMWS_A::NO,
+            true => SMWS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == SMWS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == SMWS_A::PRESENT
+    }
+}
+#[doc = "Field `BODRSTS` reader - Brownout Detector Reset Status (cleared on read)"]
+pub type BODRSTS_R = crate::BitReader<BODRSTS_A>;
+#[doc = "Brownout Detector Reset Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BODRSTS_A {
+    #[doc = "0: No core brownout rising edge event has been detected since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one brownout output rising edge event has been detected since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<BODRSTS_A> for bool {
+    #[inline(always)]
+    fn from(variant: BODRSTS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl BODRSTS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> BODRSTS_A {
+        match self.bits {
+            false => BODRSTS_A::NO,
+            true => BODRSTS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == BODRSTS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == BODRSTS_A::PRESENT
+    }
+}
+#[doc = "Field `SMRSTS` reader - Supply Monitor Reset Status (cleared on read)"]
+pub type SMRSTS_R = crate::BitReader<SMRSTS_A>;
+#[doc = "Supply Monitor Reset Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SMRSTS_A {
+    #[doc = "0: No supply monitor detection has generated a system reset since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one supply monitor detection has generated a system reset since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<SMRSTS_A> for bool {
+    #[inline(always)]
+    fn from(variant: SMRSTS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl SMRSTS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> SMRSTS_A {
+        match self.bits {
+            false => SMRSTS_A::NO,
+            true => SMRSTS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == SMRSTS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == SMRSTS_A::PRESENT
+    }
+}
+#[doc = "Field `SMS` reader - Supply Monitor Status (cleared on read)"]
+pub type SMS_R = crate::BitReader<SMS_A>;
+#[doc = "Supply Monitor Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SMS_A {
+    #[doc = "0: No supply monitor detection since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one supply monitor detection since the last read of SUPC_SR."]
+    PRESENT = 1,
+}
+impl From<SMS_A> for bool {
+    #[inline(always)]
+    fn from(variant: SMS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl SMS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> SMS_A {
+        match self.bits {
+            false => SMS_A::NO,
+            true => SMS_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == SMS_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == SMS_A::PRESENT
+    }
+}
+#[doc = "Field `SMOS` reader - Supply Monitor Output Status"]
+pub type SMOS_R = crate::BitReader<SMOS_A>;
+#[doc = "Supply Monitor Output Status\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SMOS_A {
+    #[doc = "0: The supply monitor detected VDDIO higher than its threshold at its last measurement."]
+    HIGH = 0,
+    #[doc = "1: The supply monitor detected VDDIO lower than its threshold at its last measurement."]
+    LOW = 1,
+}
+impl From<SMOS_A> for bool {
+    #[inline(always)]
+    fn from(variant: SMOS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl SMOS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> SMOS_A {
+        match self.bits {
+            false => SMOS_A::HIGH,
+            true => SMOS_A::LOW,
+        }
+    }
+    #[doc = "Checks if the value of the field is `HIGH`"]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == SMOS_A::HIGH
+    }
+    #[doc = "Checks if the value of the field is `LOW`"]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == SMOS_A::LOW
+    }
+}
+#[doc = "Field `OSCSEL` reader - 32 kHz Oscillator Selection Status"]
+pub type OSCSEL_R = crate::BitReader<OSCSEL_A>;
+#[doc = "32 kHz Oscillator Selection Status\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum OSCSEL_A {
+    #[doc = "0: The slow clock, SLCK, is generated by the embedded 32 kHz RC oscillator."]
+    RC = 0,
+    #[doc = "1: The slow clock, SLCK, is generated by the 32 kHz crystal oscillator."]
+    CRYST = 1,
+}
+impl From<OSCSEL_A> for bool {
+    #[inline(always)]
+    fn from(variant: OSCSEL_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl OSCSEL_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> OSCSEL_A {
+        match self.bits {
+            false => OSCSEL_A::RC,
+            true => OSCSEL_A::CRYST,
+        }
+    }
+    #[doc = "Checks if the value of the field is `RC`"]
+    #[inline(always)]
+    pub fn is_rc(&self) -> bool {
+        *self == OSCSEL_A::RC
+    }
+    #[doc = "Checks if the value of the field is `CRYST`"]
+    #[inline(always)]
+    pub fn is_cryst(&self) -> bool {
+        *self == OSCSEL_A::CRYST
+    }
+}
+#[doc = "Field `LCDS` reader - LCD Status"]
+pub type LCDS_R = crate::BitReader<LCDS_A>;
+#[doc = "LCD Status\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LCDS_A {
+    #[doc = "0: LCD controller is disabled."]
+    DISABLED = 0,
+    #[doc = "1: LCD controller is enabled."]
+    ENABLED = 1,
+}
+impl From<LCDS_A> for bool {
+    #[inline(always)]
+    fn from(variant: LCDS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl LCDS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> LCDS_A {
+        match self.bits {
+            false => LCDS_A::DISABLED,
+            true => LCDS_A::ENABLED,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DISABLED`"]
+    #[inline(always)]
+    pub fn is_disabled(&self) -> bool {
+        *self == LCDS_A::DISABLED
+    }
+    #[doc = "Checks if the value of the field is `ENABLED`"]
+    #[inline(always)]
+    pub fn is_enabled(&self) -> bool {
+        *self == LCDS_A::ENABLED
+    }
+}
+#[doc = "Field `LPDBCS2` reader - Low Power Debouncer Tamper Status on WKUP14/TMP2 (cleared on read)"]
+pub type LPDBCS2_R = crate::BitReader<LPDBCS2_A>;
+#[doc = "Low Power Debouncer Tamper Status on WKUP14/TMP2 (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LPDBCS2_A {
+    #[doc = "0: No tamper detection or wake-up due to the assertion of the WKUP14/TMP2 pin has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one tamper detection and wake-up (if enabled by WKUPEN14) due to the assertion of the WKUP14/TMP2 pin has occurred since the last read of SUPC_SR. The SUPC interrupt line is asserted while LPDBCS2 is 1."]
+    PRESENT = 1,
+}
+impl From<LPDBCS2_A> for bool {
+    #[inline(always)]
+    fn from(variant: LPDBCS2_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl LPDBCS2_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> LPDBCS2_A {
+        match self.bits {
+            false => LPDBCS2_A::NO,
+            true => LPDBCS2_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == LPDBCS2_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == LPDBCS2_A::PRESENT
+    }
+}
+#[doc = "Field `LPDBCS3` reader - Low Power Debouncer Tamper Status on WKUP15/TMP3 (cleared on read)"]
+pub type LPDBCS3_R = crate::BitReader<LPDBCS3_A>;
+#[doc = "Low Power Debouncer Tamper Status on WKUP15/TMP3 (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LPDBCS3_A {
+    #[doc = "0: No tamper detection or wake-up due to the assertion of the WKUP15/TMP3 pin has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one tamper detection and wake-up (if enabled by WKUPEN15) due to the assertion of the WKUP15/TMP3 pin has occurred since the last read of SUPC_SR. The SUPC interrupt line is asserted while LPDBCS2 is 1."]
+    PRESENT = 1,
+}
+impl From<LPDBCS3_A> for bool {
+    #[inline(always)]
+    fn from(variant: LPDBCS3_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl LPDBCS3_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> LPDBCS3_A {
+        match self.bits {
+            false => LPDBCS3_A::NO,
+            true => LPDBCS3_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == LPDBCS3_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == LPDBCS3_A::PRESENT
+    }
+}
+#[doc = "Field `FWUPIS` reader - FWUP Input Status"]
+pub type FWUPIS_R = crate::BitReader<FWUPIS_A>;
+#[doc = "FWUP Input Status\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FWUPIS_A {
+    #[doc = "0: FWUP input is tied low."]
+    LOW = 0,
+    #[doc = "1: FWUP input is tied high."]
+    HIGH = 1,
+}
+impl From<FWUPIS_A> for bool {
+    #[inline(always)]
+    fn from(variant: FWUPIS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl FWUPIS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> FWUPIS_A {
+        match self.bits {
+            false => FWUPIS_A::LOW,
+            true => FWUPIS_A::HIGH,
+        }
+    }
+    #[doc = "Checks if the value of the field is `LOW`"]
+    #[inline(always)]
+    pub fn is_low(&self) -> bool {
+        *self == FWUPIS_A::LOW
+    }
+    #[doc = "Checks if the value of the field is `HIGH`"]
+    #[inline(always)]
+    pub fn is_high(&self) -> bool {
+        *self == FWUPIS_A::HIGH
+    }
+}
+#[doc = "Field `LPDBCS0` reader - Low Power Debouncer Wake-up Status on WKUP0/TMP0 (cleared on read)"]
+pub type LPDBCS0_R = crate::BitReader<LPDBCS0_A>;
+#[doc = "Low Power Debouncer Wake-up Status on WKUP0/TMP0 (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LPDBCS0_A {
+    #[doc = "0: No tamper detection or wake-up due to the assertion of the WKUP0/TMP0 pin has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one tamper detection and wake-up (if enabled by WKUPEN0) due to the assertion of the WKUP0/TMP0 pin has occurred since the last read of SUPC_SR. The SUPC interrupt line is asserted while LPDBCS0 is 1."]
+    PRESENT = 1,
+}
+impl From<LPDBCS0_A> for bool {
+    #[inline(always)]
+    fn from(variant: LPDBCS0_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl LPDBCS0_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> LPDBCS0_A {
+        match self.bits {
+            false => LPDBCS0_A::NO,
+            true => LPDBCS0_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == LPDBCS0_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == LPDBCS0_A::PRESENT
+    }
+}
+#[doc = "Field `LPDBCS1` reader - Low Power Debouncer Wake-up Status on WKUP10/TMP1 (cleared on read)"]
+pub type LPDBCS1_R = crate::BitReader<LPDBCS1_A>;
+#[doc = "Low Power Debouncer Wake-up Status on WKUP10/TMP1 (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LPDBCS1_A {
+    #[doc = "0: No tamper detection or wake-up due to the assertion of the WKUP10 pin has occurred since the last read of SUPC_SR."]
+    NO = 0,
+    #[doc = "1: At least one tamper detection and wake-up (if enabled by WKUPEN10) due to the assertion of the WKUP10/TMP1 pin has occurred since the last read of SUPC_SR. The SUPC interrupt line is asserted while LPDBCS1 is 1."]
+    PRESENT = 1,
+}
+impl From<LPDBCS1_A> for bool {
+    #[inline(always)]
+    fn from(variant: LPDBCS1_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl LPDBCS1_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> LPDBCS1_A {
+        match self.bits {
+            false => LPDBCS1_A::NO,
+            true => LPDBCS1_A::PRESENT,
+        }
+    }
+    #[doc = "Checks if the value of the field is `NO`"]
+    #[inline(always)]
+    pub fn is_no(&self) -> bool {
+        *self == LPDBCS1_A::NO
+    }
+    #[doc = "Checks if the value of the field is `PRESENT`"]
+    #[inline(always)]
+    pub fn is_present(&self) -> bool {
+        *self == LPDBCS1_A::PRESENT
+    }
+}
+#[doc = "Field `BUPPORS` reader - Backup Area Power-On Reset Status"]
+pub type BUPPORS_R = crate::BitReader<BUPPORS_A>;
+#[doc = "Backup Area Power-On Reset Status\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BUPPORS_A {
+    #[doc = "0: Backup POR is disabled."]
+    BUPPOR_DISABLED = 0,
+    #[doc = "1: Backup POR is enabled."]
+    BUPPOR_ENABLED = 1,
+}
+impl From<BUPPORS_A> for bool {
+    #[inline(always)]
+    fn from(variant: BUPPORS_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl BUPPORS_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> BUPPORS_A {
+        match self.bits {
+            false => BUPPORS_A::BUPPOR_DISABLED,
+            true => BUPPORS_A::BUPPOR_ENABLED,
+        }
+    }
+    #[doc = "Checks if the value of the field is `BUPPOR_DISABLED`"]
+    #[inline(always)]
+    pub fn is_buppor_disabled(&self) -> bool {
+        *self == BUPPORS_A::BUPPOR_DISABLED
+    }
+    #[doc = "Checks if the value of the field is `BUPPOR_ENABLED`"]
+    #[inline(always)]
+    pub fn is_buppor_enabled(&self) -> bool {
+        *self == BUPPORS_A::BUPPOR_ENABLED
+    }
+}
+#[doc = "Field `WKUPIS0` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS0_R = crate::BitReader<WKUPIS0_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS0_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS0_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS0_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS0_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS0_A {
+        match self.bits {
+            false => WKUPIS0_A::DIS,
+            true => WKUPIS0_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS0_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS0_A::EN
+    }
+}
+#[doc = "Field `WKUPIS1` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS1_R = crate::BitReader<WKUPIS1_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS1_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS1_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS1_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS1_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS1_A {
+        match self.bits {
+            false => WKUPIS1_A::DIS,
+            true => WKUPIS1_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS1_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS1_A::EN
+    }
+}
+#[doc = "Field `WKUPIS2` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS2_R = crate::BitReader<WKUPIS2_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS2_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS2_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS2_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS2_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS2_A {
+        match self.bits {
+            false => WKUPIS2_A::DIS,
+            true => WKUPIS2_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS2_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS2_A::EN
+    }
+}
+#[doc = "Field `WKUPIS3` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS3_R = crate::BitReader<WKUPIS3_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS3_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS3_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS3_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS3_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS3_A {
+        match self.bits {
+            false => WKUPIS3_A::DIS,
+            true => WKUPIS3_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS3_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS3_A::EN
+    }
+}
+#[doc = "Field `WKUPIS4` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS4_R = crate::BitReader<WKUPIS4_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS4_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS4_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS4_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS4_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS4_A {
+        match self.bits {
+            false => WKUPIS4_A::DIS,
+            true => WKUPIS4_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS4_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS4_A::EN
+    }
+}
+#[doc = "Field `WKUPIS5` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS5_R = crate::BitReader<WKUPIS5_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS5_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS5_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS5_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS5_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS5_A {
+        match self.bits {
+            false => WKUPIS5_A::DIS,
+            true => WKUPIS5_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS5_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS5_A::EN
+    }
+}
+#[doc = "Field `WKUPIS6` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS6_R = crate::BitReader<WKUPIS6_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS6_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS6_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS6_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS6_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS6_A {
+        match self.bits {
+            false => WKUPIS6_A::DIS,
+            true => WKUPIS6_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS6_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS6_A::EN
+    }
+}
+#[doc = "Field `WKUPIS7` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS7_R = crate::BitReader<WKUPIS7_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS7_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS7_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS7_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS7_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS7_A {
+        match self.bits {
+            false => WKUPIS7_A::DIS,
+            true => WKUPIS7_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS7_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS7_A::EN
+    }
+}
+#[doc = "Field `WKUPIS8` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS8_R = crate::BitReader<WKUPIS8_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS8_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS8_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS8_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS8_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS8_A {
+        match self.bits {
+            false => WKUPIS8_A::DIS,
+            true => WKUPIS8_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS8_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS8_A::EN
+    }
+}
+#[doc = "Field `WKUPIS9` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS9_R = crate::BitReader<WKUPIS9_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS9_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS9_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS9_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS9_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS9_A {
+        match self.bits {
+            false => WKUPIS9_A::DIS,
+            true => WKUPIS9_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS9_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS9_A::EN
+    }
+}
+#[doc = "Field `WKUPIS10` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS10_R = crate::BitReader<WKUPIS10_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS10_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS10_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS10_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS10_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS10_A {
+        match self.bits {
+            false => WKUPIS10_A::DIS,
+            true => WKUPIS10_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS10_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS10_A::EN
+    }
+}
+#[doc = "Field `WKUPIS11` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS11_R = crate::BitReader<WKUPIS11_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS11_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS11_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS11_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS11_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS11_A {
+        match self.bits {
+            false => WKUPIS11_A::DIS,
+            true => WKUPIS11_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS11_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS11_A::EN
+    }
+}
+#[doc = "Field `WKUPIS12` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS12_R = crate::BitReader<WKUPIS12_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS12_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS12_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS12_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS12_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS12_A {
+        match self.bits {
+            false => WKUPIS12_A::DIS,
+            true => WKUPIS12_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS12_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS12_A::EN
+    }
+}
+#[doc = "Field `WKUPIS13` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS13_R = crate::BitReader<WKUPIS13_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS13_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS13_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS13_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS13_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS13_A {
+        match self.bits {
+            false => WKUPIS13_A::DIS,
+            true => WKUPIS13_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS13_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS13_A::EN
+    }
+}
+#[doc = "Field `WKUPIS14` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS14_R = crate::BitReader<WKUPIS14_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS14_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS14_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS14_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS14_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS14_A {
+        match self.bits {
+            false => WKUPIS14_A::DIS,
+            true => WKUPIS14_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS14_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS14_A::EN
+    }
+}
+#[doc = "Field `WKUPIS15` reader - WKUPx Input Status (cleared on read)"]
+pub type WKUPIS15_R = crate::BitReader<WKUPIS15_A>;
+#[doc = "WKUPx Input Status (cleared on read)\n\nValue on reset: 0"]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum WKUPIS15_A {
+    #[doc = "0: The corresponding wake-up input is disabled, or was inactive at the time the debouncer triggered a wake-up event."]
+    DIS = 0,
+    #[doc = "1: The corresponding wake-up input was active at the time the debouncer triggered a wake-up event since the last read of SUPC_SR."]
+    EN = 1,
+}
+impl From<WKUPIS15_A> for bool {
+    #[inline(always)]
+    fn from(variant: WKUPIS15_A) -> Self {
+        variant as u8 != 0
+    }
+}
+impl WKUPIS15_R {
+    #[doc = "Get enumerated values variant"]
+    #[inline(always)]
+    pub fn variant(&self) -> WKUPIS15_A {
+        match self.bits {
+            false => WKUPIS15_A::DIS,
+            true => WKUPIS15_A::EN,
+        }
+    }
+    #[doc = "Checks if the value of the field is `DIS`"]
+    #[inline(always)]
+    pub fn is_dis(&self) -> bool {
+        *self == WKUPIS15_A::DIS
+    }
+    #[doc = "Checks if the value of the field is `EN`"]
+    #[inline(always)]
+    pub fn is_en(&self) -> bool {
+        *self == WKUPIS15_A::EN
+    }
+}
+impl R {
+    #[doc = "Bit 0 - FWUP Wake-up Status (cleared on read)"]
+    #[inline(always)]
+    pub fn fwups(&self) -> FWUPS_R {
+        FWUPS_R::new((self.bits & 1) != 0)
+    }
+    #[doc = "Bit 1 - WKUP Wake-up Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkups(&self) -> WKUPS_R {
+        WKUPS_R::new(((self.bits >> 1) & 1) != 0)
+    }
+    #[doc = "Bit 2 - Supply Monitor Detection Wake-up Status (cleared on read)"]
+    #[inline(always)]
+    pub fn smws(&self) -> SMWS_R {
+        SMWS_R::new(((self.bits >> 2) & 1) != 0)
+    }
+    #[doc = "Bit 3 - Brownout Detector Reset Status (cleared on read)"]
+    #[inline(always)]
+    pub fn bodrsts(&self) -> BODRSTS_R {
+        BODRSTS_R::new(((self.bits >> 3) & 1) != 0)
+    }
+    #[doc = "Bit 4 - Supply Monitor Reset Status (cleared on read)"]
+    #[inline(always)]
+    pub fn smrsts(&self) -> SMRSTS_R {
+        SMRSTS_R::new(((self.bits >> 4) & 1) != 0)
+    }
+    #[doc = "Bit 5 - Supply Monitor Status (cleared on read)"]
+    #[inline(always)]
+    pub fn sms(&self) -> SMS_R {
+        SMS_R::new(((self.bits >> 5) & 1) != 0)
+    }
+    #[doc = "Bit 6 - Supply Monitor Output Status"]
+    #[inline(always)]
+    pub fn smos(&self) -> SMOS_R {
+        SMOS_R::new(((self.bits >> 6) & 1) != 0)
+    }
+    #[doc = "Bit 7 - 32 kHz Oscillator Selection Status"]
+    #[inline(always)]
+    pub fn oscsel(&self) -> OSCSEL_R {
+        OSCSEL_R::new(((self.bits >> 7) & 1) != 0)
+    }
+    #[doc = "Bit 8 - LCD Status"]
+    #[inline(always)]
+    pub fn lcds(&self) -> LCDS_R {
+        LCDS_R::new(((self.bits >> 8) & 1) != 0)
+    }
+    #[doc = "Bit 9 - Low Power Debouncer Tamper Status on WKUP14/TMP2 (cleared on read)"]
+    #[inline(always)]
+    pub fn lpdbcs2(&self) -> LPDBCS2_R {
+        LPDBCS2_R::new(((self.bits >> 9) & 1) != 0)
+    }
+    #[doc = "Bit 10 - Low Power Debouncer Tamper Status on WKUP15/TMP3 (cleared on read)"]
+    #[inline(always)]
+    pub fn lpdbcs3(&self) -> LPDBCS3_R {
+        LPDBCS3_R::new(((self.bits >> 10) & 1) != 0)
+    }
+    #[doc = "Bit 12 - FWUP Input Status"]
+    #[inline(always)]
+    pub fn fwupis(&self) -> FWUPIS_R {
+        FWUPIS_R::new(((self.bits >> 12) & 1) != 0)
+    }
+    #[doc = "Bit 13 - Low Power Debouncer Wake-up Status on WKUP0/TMP0 (cleared on read)"]
+    #[inline(always)]
+    pub fn lpdbcs0(&self) -> LPDBCS0_R {
+        LPDBCS0_R::new(((self.bits >> 13) & 1) != 0)
+    }
+    #[doc = "Bit 14 - Low Power Debouncer Wake-up Status on WKUP10/TMP1 (cleared on read)"]
+    #[inline(always)]
+    pub fn lpdbcs1(&self) -> LPDBCS1_R {
+        LPDBCS1_R::new(((self.bits >> 14) & 1) != 0)
+    }
+    #[doc = "Bit 15 - Backup Area Power-On Reset Status"]
+    #[inline(always)]
+    pub fn buppors(&self) -> BUPPORS_R {
+        BUPPORS_R::new(((self.bits >> 15) & 1) != 0)
+    }
+    #[doc = "Bit 16 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis0(&self) -> WKUPIS0_R {
+        WKUPIS0_R::new(((self.bits >> 16) & 1) != 0)
+    }
+    #[doc = "Bit 17 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis1(&self) -> WKUPIS1_R {
+        WKUPIS1_R::new(((self.bits >> 17) & 1) != 0)
+    }
+    #[doc = "Bit 18 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis2(&self) -> WKUPIS2_R {
+        WKUPIS2_R::new(((self.bits >> 18) & 1) != 0)
+    }
+    #[doc = "Bit 19 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis3(&self) -> WKUPIS3_R {
+        WKUPIS3_R::new(((self.bits >> 19) & 1) != 0)
+    }
+    #[doc = "Bit 20 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis4(&self) -> WKUPIS4_R {
+        WKUPIS4_R::new(((self.bits >> 20) & 1) != 0)
+    }
+    #[doc = "Bit 21 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis5(&self) -> WKUPIS5_R {
+        WKUPIS5_R::new(((self.bits >> 21) & 1) != 0)
+    }
+    #[doc = "Bit 22 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis6(&self) -> WKUPIS6_R {
+        WKUPIS6_R::new(((self.bits >> 22) & 1) != 0)
+    }
+    #[doc = "Bit 23 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis7(&self) -> WKUPIS7_R {
+        WKUPIS7_R::new(((self.bits >> 23) & 1) != 0)
+    }
+    #[doc = "Bit 24 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis8(&self) -> WKUPIS8_R {
+        WKUPIS8_R::new(((self.bits >> 24) & 1) != 0)
+    }
+    #[doc = "Bit 25 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis9(&self) -> WKUPIS9_R {
+        WKUPIS9_R::new(((self.bits >> 25) & 1) != 0)
+    }
+    #[doc = "Bit 26 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis10(&self) -> WKUPIS10_R {
+        WKUPIS10_R::new(((self.bits >> 26) & 1) != 0)
+    }
+    #[doc = "Bit 27 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis11(&self) -> WKUPIS11_R {
+        WKUPIS11_R::new(((self.bits >> 27) & 1) != 0)
+    }
+    #[doc = "Bit 28 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis12(&self) -> WKUPIS12_R {
+        WKUPIS12_R::new(((self.bits >> 28) & 1) != 0)
+    }
+    #[doc = "Bit 29 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis13(&self) -> WKUPIS13_R {
+        WKUPIS13_R::new(((self.bits >> 29) & 1) != 0)
+    }
+    #[doc = "Bit 30 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis14(&self) -> WKUPIS14_R {
+        WKUPIS14_R::new(((self.bits >> 30) & 1) != 0)
+    }
+    #[doc = "Bit 31 - WKUPx Input Status (cleared on read)"]
+    #[inline(always)]
+    pub fn wkupis15(&self) -> WKUPIS15_R {
+        WKUPIS15_R::new(((self.bits >> 31) & 1) != 0)
+    }
+}
+#[doc = "Supply Controller Status Register\n\nThis register you can [`read`](crate::generic::Reg::read). See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [sr](index.html) module"]
+pub struct SR_SPEC;
+impl crate::RegisterSpec for SR_SPEC {
+    type Ux = u32;
+}
+#[doc = "`read()` method returns [sr::R](R) reader structure"]
+impl crate::Readable for SR_SPEC {
+    type Reader = R;
+}
+#[doc = "`reset()` method sets SR to value 0"]
+impl crate::Resettable for SR_SPEC {
+    const RESET_VALUE: Self::Ux = 0;
+}

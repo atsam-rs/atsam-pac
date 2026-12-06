@@ -77,6 +77,7 @@ license = "MIT OR Apache-2.0"
 name = "${chip}-pac"
 repository = "https://github.com/atsam-rs/atsam-pac"
 version = "0.1.0"
+edition = "2021"
 
 [dependencies]
 cortex-m = "0.7.7"
@@ -94,6 +95,9 @@ critical-section = ["dep:critical-section"]
 [package.metadata.docs.rs]
 features = ["rt"]
 EOF
+            if [[ "${CHIP}" == ATSAM4C* ]]; then
+                perl -ni -e 'print unless /^critical-section = /' "${TOP}/pac/${chip}/Cargo.toml"
+            fi
         fi
     done
 
@@ -115,6 +119,25 @@ EOF
         cargo fmt
         # svd2rust 0.27.2 emits lint attributes that current Rust has removed.
         perl -ni -e 'print unless /^#!\[deny\((no_mangle_generic_items|private_in_public)\)\]$/' src/lib.rs
+        if [[ "${CHIP}" == ATSAM4C* ]]; then
+            # Each core boots its own image, so the generated singleton cannot guard shared registers.
+            perl -0pi -e '
+                s/^pub use cortex_m::peripheral::.*\n//gm;
+                s/^#\[no_mangle\]\nstatic mut DEVICE_PERIPHERALS: bool = false;\n//m
+                    or die "Missing generated peripheral singleton\n";
+                my $steal_docs = <<"RUST";
+    /// Creates handles to the shared device peripherals.
+    ///
+    /// # Safety
+    ///
+    /// The caller must coordinate ownership across both cores and ensure that
+    /// no peripheral it uses is accessed through another handle.
+RUST
+                s{(^impl Peripherals \{\n).*?(^    #\[inline\]\n    pub unsafe fn steal\(\) -> Self \{\n)        DEVICE_PERIPHERALS = true;\n}
+                 {$1$steal_docs$2}ms
+                    or die "Missing generated Peripherals implementation\n";
+            ' src/lib.rs
+        fi
         rustfmt build.rs
 
         popd

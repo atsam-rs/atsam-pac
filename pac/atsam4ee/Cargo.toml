@@ -1,0 +1,20 @@
+[package]
+authors = ["John Terrell <john@coolpeoplenetworks.com>", "Jacob Alexander <haata@kiibohd.com>"]
+categories = ["embedded", "hardware-support", "no-std"]
+description = "Peripheral access crate for ATSAM4E8E and ATSAM4E16E microcontrollers"
+keywords = ["arm", "cortex-m", "atsam4ee", "svd2rust"]
+license = "MIT OR Apache-2.0"
+name = "atsam4ee-pac"
+repository = "https://github.com/atsam-rs/atsam-pac"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+atsam4e16e-pac = { path = "../atsam4e16e", version = "0.3.1" }
+
+[features]
+rt = ["atsam4e16e-pac/rt"]
+critical-section = ["atsam4e16e-pac/critical-section"]
+
+[package.metadata.docs.rs]
+features = ["rt"]

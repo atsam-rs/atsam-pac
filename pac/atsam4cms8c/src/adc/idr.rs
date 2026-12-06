@@ -1,0 +1,136 @@
+#[doc = "Register `IDR` writer"]
+pub struct W(crate::W<IDR_SPEC>);
+impl core::ops::Deref for W {
+    type Target = crate::W<IDR_SPEC>;
+    #[inline(always)]
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl core::ops::DerefMut for W {
+    #[inline(always)]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.0
+    }
+}
+impl From<crate::W<IDR_SPEC>> for W {
+    #[inline(always)]
+    fn from(writer: crate::W<IDR_SPEC>) -> Self {
+        W(writer)
+    }
+}
+#[doc = "Field `EOC0` writer - End of Conversion Interrupt Disable 0"]
+pub type EOC0_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `EOC1` writer - End of Conversion Interrupt Disable 1"]
+pub type EOC1_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `EOC2` writer - End of Conversion Interrupt Disable 2"]
+pub type EOC2_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `EOC3` writer - End of Conversion Interrupt Disable 3"]
+pub type EOC3_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `EOC6` writer - End of Conversion Interrupt Disable 6"]
+pub type EOC6_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `EOC7` writer - End of Conversion Interrupt Disable 7"]
+pub type EOC7_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `TEMPCHG` writer - Temperature Change Interrupt Disable"]
+pub type TEMPCHG_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `DRDY` writer - Data Ready Interrupt Disable"]
+pub type DRDY_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `GOVRE` writer - General Overrun Error Interrupt Disable"]
+pub type GOVRE_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `COMPE` writer - Comparison Event Interrupt Disable"]
+pub type COMPE_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `ENDRX` writer - End of Receive Buffer Interrupt Disable"]
+pub type ENDRX_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+#[doc = "Field `RXBUFF` writer - Receive Buffer Full Interrupt Disable"]
+pub type RXBUFF_W<'a, const O: u8> = crate::BitWriter<'a, u32, IDR_SPEC, bool, O>;
+impl W {
+    #[doc = "Bit 0 - End of Conversion Interrupt Disable 0"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc0(&mut self) -> EOC0_W<0> {
+        EOC0_W::new(self)
+    }
+    #[doc = "Bit 1 - End of Conversion Interrupt Disable 1"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc1(&mut self) -> EOC1_W<1> {
+        EOC1_W::new(self)
+    }
+    #[doc = "Bit 2 - End of Conversion Interrupt Disable 2"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc2(&mut self) -> EOC2_W<2> {
+        EOC2_W::new(self)
+    }
+    #[doc = "Bit 3 - End of Conversion Interrupt Disable 3"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc3(&mut self) -> EOC3_W<3> {
+        EOC3_W::new(self)
+    }
+    #[doc = "Bit 6 - End of Conversion Interrupt Disable 6"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc6(&mut self) -> EOC6_W<6> {
+        EOC6_W::new(self)
+    }
+    #[doc = "Bit 7 - End of Conversion Interrupt Disable 7"]
+    #[inline(always)]
+    #[must_use]
+    pub fn eoc7(&mut self) -> EOC7_W<7> {
+        EOC7_W::new(self)
+    }
+    #[doc = "Bit 19 - Temperature Change Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn tempchg(&mut self) -> TEMPCHG_W<19> {
+        TEMPCHG_W::new(self)
+    }
+    #[doc = "Bit 24 - Data Ready Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn drdy(&mut self) -> DRDY_W<24> {
+        DRDY_W::new(self)
+    }
+    #[doc = "Bit 25 - General Overrun Error Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn govre(&mut self) -> GOVRE_W<25> {
+        GOVRE_W::new(self)
+    }
+    #[doc = "Bit 26 - Comparison Event Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn compe(&mut self) -> COMPE_W<26> {
+        COMPE_W::new(self)
+    }
+    #[doc = "Bit 27 - End of Receive Buffer Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn endrx(&mut self) -> ENDRX_W<27> {
+        ENDRX_W::new(self)
+    }
+    #[doc = "Bit 28 - Receive Buffer Full Interrupt Disable"]
+    #[inline(always)]
+    #[must_use]
+    pub fn rxbuff(&mut self) -> RXBUFF_W<28> {
+        RXBUFF_W::new(self)
+    }
+    #[doc = "Writes raw bits to the register."]
+    #[inline(always)]
+    pub unsafe fn bits(&mut self, bits: u32) -> &mut Self {
+        self.0.bits(bits);
+        self
+    }
+}
+#[doc = "Interrupt Disable Register\n\nThis register you can [`write_with_zero`](crate::generic::Reg::write_with_zero). See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [idr](index.html) module"]
+pub struct IDR_SPEC;
+impl crate::RegisterSpec for IDR_SPEC {
+    type Ux = u32;
+}
+#[doc = "`write(|w| ..)` method takes [idr::W](W) writer structure"]
+impl crate::Writable for IDR_SPEC {
+    type Writer = W;
+    const ZERO_TO_MODIFY_FIELDS_BITMAP: Self::Ux = 0;
+    const ONE_TO_MODIFY_FIELDS_BITMAP: Self::Ux = 0;
+}
