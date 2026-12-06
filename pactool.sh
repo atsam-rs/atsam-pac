@@ -113,6 +113,8 @@ EOF
         form -i lib.rs -o src
         rm lib.rs
         cargo fmt
+        # svd2rust 0.27.2 emits lint attributes that current Rust has removed.
+        perl -ni -e 'print unless /^#!\[deny\((no_mangle_generic_items|private_in_public)\)\]$/' src/lib.rs
         rustfmt build.rs
 
         popd
